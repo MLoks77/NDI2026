@@ -1,6 +1,7 @@
 import './App.css'
 
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import Labyrinthe from './labyrinthe/Labyrinthe.jsx'
 
 function Home() {
   return <h1>Accueil</h1>
@@ -16,10 +17,13 @@ function App() {
     <BrowserRouter>
       <nav>
         <Link to="/">Accueil</Link>
+        {' · '}
+        <Link to="/labyrinthe">Labyrinthe</Link>
       </nav>
       <section>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/labyrinthe" element={<Labyrinthe />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </section>

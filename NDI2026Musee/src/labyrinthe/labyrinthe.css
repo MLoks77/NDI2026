@@ -1,0 +1,20 @@
+/* Styles propres au labyrinthe (animations utilisées par Toast et Leaderboard).
+   Les directives @tailwind et le style de <body> de l'ancien index.css sont retirés :
+   ils appartiennent au site principal. */
+
+@keyframes toast {
+  0% { opacity: 0; transform: translate(-50%, 8px); }
+  10%, 80% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; }
+}
+.labyrinthe .toast { animation: toast 2.2s forwards; }
+
+@keyframes flash { 0% { background: rgb(52 211 153 / .3); } 100% { background: transparent; } }
+.labyrinthe .flash-row { animation: flash 2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .labyrinthe *, .labyrinthe *::before, .labyrinthe *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
