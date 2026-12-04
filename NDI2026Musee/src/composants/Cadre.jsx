@@ -1,6 +1,3 @@
-// Photographie encadrée façon musée : cadre sombre, passe-partout clair, format 4:3.
-// Même rendu que les œuvres du plan. credit : { auteur, licence, source } (optionnel).
-// children : éléments posés sur le cadre (ex. étiquette de date).
 export default function Cadre({ image, alt = '', credit, className = '', children }) {
   return (
     <figure className={className}>

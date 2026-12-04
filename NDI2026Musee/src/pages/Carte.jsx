@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { geoArea, geoCentroid, geoMercator, geoPath } from 'd3-geo'
 import { select } from 'd3-selection'
-import 'd3-transition' // ajoute .transition() aux sélections (zoom animé)
+import 'd3-transition'
 import { zoom as d3Zoom, zoomIdentity, zoomTransform } from 'd3-zoom'
 import { feature } from 'topojson-client'
 import { Link } from 'react-router-dom'
@@ -16,7 +16,7 @@ import { codesPays, nomsPays } from '../data/paysCodes.js'
 // Contours des pays : world-atlas
 
 const LARGEUR_MONDE = 1000
-const LAT_NORD = 84 // au-delà, Mercator étire trop les pôles
+const LAT_NORD = 84
 const LAT_SUD = -60
 
 const projection = geoMercator()
@@ -119,7 +119,6 @@ export default function Carte() {
   const [selection, setSelection] = useState(null)
   const [indexInvention, setIndexInvention] = useState(0) // invention au centre de la liste
 
-  // Suit la taille de l'écran
   useEffect(() => {
     const observateur = new ResizeObserver(([entree]) => {
       const { width, height } = entree.contentRect
@@ -129,19 +128,17 @@ export default function Carte() {
     return () => observateur.disconnect()
   }, [])
 
-  // Zoom et déplacement (molette, glisser, pincement)
   useEffect(() => {
     const { l, h } = taille
     if (!l || !h) return
 
-    const zoomMin = h / HAUTEUR_MONDE // le monde remplit toute la hauteur
+    const zoomMin = h / HAUTEUR_MONDE
     const comportement = d3Zoom()
       .extent([
         [0, 0],
         [l, h],
       ])
       .scaleExtent([zoomMin, zoomMin * ZOOM_MAX])
-      // libre à l'horizontale (infini), bloqué en haut et en bas
       .translateExtent([
         [-Infinity, Y_HAUT],
         [Infinity, Y_BAS],
@@ -152,7 +149,6 @@ export default function Carte() {
     svg.call(comportement).on('dblclick.zoom', null)
     zoomRef.current = comportement
 
-    // Première fois : monde centré. Redimensionnement : on garde la vue.
     const actuelle = zoomTransform(svgRef.current)
     const premiereFois = actuelle.k === 1 && actuelle.x === 0 && actuelle.y === 0
     const k = premiereFois ? zoomMin : Math.max(actuelle.k, zoomMin)
@@ -167,7 +163,6 @@ export default function Carte() {
     select(svgRef.current).call(zoomRef.current.scaleBy, facteur)
   }
 
-  // Clic sur un pays : on le sélectionne et on zoome dessus ; re-clic : on annule
   const basculer = useCallback(
     (cle, copie) => {
       if (selection === cle) {
@@ -177,7 +172,6 @@ export default function Carte() {
       setSelection(cle)
       setIndexInvention(0)
 
-      // Zoom « un peu » sur le pays : la moitié de ce qui le ferait remplir l'écran
       const p = pays.find((q) => q.cle === cle)
       const { l, h } = taille
       const zoomMin = h / HAUTEUR_MONDE
@@ -205,7 +199,6 @@ export default function Carte() {
     [selection, taille],
   )
 
-  // Copies du monde visibles à l'écran (de gauche à droite)
   const largeurCopie = LARGEUR_MONDE * vue.k
   const copies = []
   if (taille.l) {
@@ -213,7 +206,6 @@ export default function Carte() {
     const derniere = Math.floor((taille.l - vue.x) / largeurCopie)
     for (let i = premiere; i <= derniere; i++) copies.push(i)
   }
-  // Seule la copie au centre de l'écran est utilisable au clavier
   const copieCentrale = Math.floor((taille.l / 2 - vue.x) / largeurCopie)
 
   const paysChoisi = pays.find((p) => p.cle === selection)
@@ -223,8 +215,6 @@ export default function Carte() {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  // Océan clair par défaut, sombre quand un pays est sélectionné
-  // (classes écrites en entier pour que Tailwind les détecte)
   const couleurOcean = paysChoisi
     ? { fond: 'bg-[#0f1a24]', remplissage: 'fill-[#0f1a24]' }
     : { fond: 'bg-[#1f3a52]', remplissage: 'fill-[#1f3a52]' }
@@ -238,7 +228,6 @@ export default function Carte() {
         ref={svgRef}
         className="block h-full w-full cursor-grab touch-none active:cursor-grabbing"
       >
-        {/* La mer : un clic dessus annule la sélection */}
         <rect
           width="100%"
           height="100%"

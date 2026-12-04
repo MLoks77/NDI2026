@@ -4,23 +4,19 @@ import gsap from 'gsap'
 import { categorie } from '../../data/categorie.js'
 import { invention } from '../../data/invention.js'
 import {
-  BOUSSOLE, CIMAISES, HALL, LARGEUR_GEO, MARCHES, MOBILIER, MURS_INTERIEURS, MUR_EXTERIEUR,
-  SALLES_PLAN, SIGNALETIQUE, SOL_BATIMENT, SOL_GALERIE, SOL_HALL, TABLEAU, VIEWBOX,
-  orienter, placerSalle, portes,
+  HALL, LARGEUR_GEO, MURS_INTERIEURS, MUR_EXTERIEUR, SALLES_PLAN, SOL_BATIMENT, SOL_GALERIE,
+  SOL_HALL, TABLEAU, VIEWBOX, orienter, placerSalle,
 } from '../../data/planMusee.js'
 
 const ENCRE = '#2b2520'
 const ACCENT = '#d9622b'
-const SERIF = 'ui-serif, Georgia, Cambria, "Times New Roman", serif'
 
 const SALLES = categorie.map((c) => ({
   ...c,
   numero: String(c.id).padStart(2, '0'),
   nb: invention.filter((i) => i.idCategorie === c.id).length,
 }))
-const PORTES = portes()
 
-// Lieu où se trouve le visiteur : 'hall' ou l'id d'une salle (mémorisé pendant la visite)
 const CLE_LIEU = 'musee-lieu'
 const lireLieu = () => {
   try {
@@ -34,21 +30,18 @@ const memoriserLieu = (lieu) => {
   try {
     sessionStorage.setItem(CLE_LIEU, String(lieu))
   } catch {
-    // stockage indisponible : on repartira du hall
+    return
   }
 }
 
 const animationsReduites = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// ---------- Trajets ----------
-
 const pointsDuLieu = (lieu, portrait) =>
   lieu === 'hall'
     ? { arret: orienter(HALL.arret, portrait), galerie: orienter(HALL.galerie, portrait) }
     : placerSalle(lieu, portrait)
 
-// Ligne brisée -> courbe aux virages arrondis, échantillonnée, avec longueurs cumulées
 const cheminArrondi = (points, rayon) => {
   const pts = points.filter(
     (p, i) => i === 0 || Math.hypot(p.x - points[i - 1].x, p.y - points[i - 1].y) > 1,
@@ -101,8 +94,6 @@ const pointA = ({ ech, longueurs }, d) => {
   }
 }
 
-// ---------- Composant ----------
-
 export default function Plan() {
   const navigate = useNavigate()
   const [lieu] = useState(lireLieu)
@@ -114,11 +105,11 @@ export default function Plan() {
   const zoneRef = useRef(null)
   const pageRef = useRef(null)
   const pinRef = useRef(null)
+  const membresRef = useRef({})
   const imagesRef = useRef({})
   const cadresRef = useRef({})
   const animRef = useRef(null)
 
-  // Taille de la zone du plan : choisit l'orientation et l'échelle des textes
   useLayoutEffect(() => {
     const zone = zoneRef.current
     const mesurer = () => setTaille({ w: zone.clientWidth, h: zone.clientHeight })
@@ -133,17 +124,16 @@ export default function Plan() {
   const portrait = taille.w < taille.h
   const vb = VIEWBOX[portrait ? 'portrait' : 'paysage']
   const echelle = Math.min(taille.w / vb.w, taille.h / vb.h) || 1
-  // Tailles en unités SVG, pour garder un texte lisible quelle que soit l'échelle
   const fs = Math.max(17, 12.5 / echelle)
   const fsPetit = Math.max(11, 9.5 / echelle)
-  const rayonPin = Math.max(10, 7 / echelle)
+  const tailleBonhomme = Math.min(2, Math.max(1.3, 0.75 / echelle))
+  const tailleBouton = Math.min(2, Math.max(1, 0.7 / echelle))
 
   const placements = useMemo(
     () => Object.fromEntries(SALLES.map((s) => [s.id, placerSalle(s.id, portrait)])),
     [portrait],
   )
 
-  // Le pin est placé hors de React pour que l'animation ne soit jamais écrasée par un rendu
   const pinRepos = pointsDuLieu(lieu, portrait).arret
   useLayoutEffect(() => {
     if (destination !== null) return
@@ -152,7 +142,6 @@ export default function Plan() {
 
   const cible = destination ?? survol
   const route = cible !== null && cible !== lieu ? trajet(lieu, cible, portrait) : null
-  const salleCible = SALLES.find((s) => s.id === cible)
 
   const visiter = (salle) => {
     if (destination !== null) return
@@ -167,22 +156,28 @@ export default function Plan() {
 
     const tl = gsap.timeline({ onComplete: () => navigate(url) })
 
-    // 1. Le visiteur rejoint la salle en suivant la galerie
     if (salle.id !== lieu) {
       const chemin = trajet(lieu, salle.id, portrait)
       const progression = { d: 0 }
+      const m = membresRef.current
       tl.to(progression, {
         d: chemin.total,
-        duration: Math.min(2.4, Math.max(1.1, 0.8 + chemin.total / 800)),
+        duration: Math.min(2.6, Math.max(1.2, 0.9 + chemin.total / 750)),
         ease: 'sine.inOut',
         onUpdate: () => {
           const p = pointA(chemin, progression.d)
           pinRef.current.setAttribute('transform', `translate(${p.x} ${p.y})`)
+          const avance = progression.d / (chemin.total || 1)
+          const pas = Math.sin(progression.d / 11) * Math.sin(Math.PI * avance)
+          m.jambeG.setAttribute('transform', `rotate(${pas * 28} 0 -14)`)
+          m.jambeD.setAttribute('transform', `rotate(${-pas * 28} 0 -14)`)
+          m.brasG.setAttribute('transform', `rotate(${-pas * 24} 0 -24)`)
+          m.brasD.setAttribute('transform', `rotate(${pas * 24} 0 -24)`)
+          m.corps.setAttribute('transform', `translate(0 ${-Math.abs(pas) * 1.5})`)
         },
       })
     }
 
-    // 2. L'image s'efface, puis le cadre, puis le plan entier : la salle prend le relais
     tl.to(imagesRef.current[salle.id], { opacity: 0, duration: 0.7, ease: 'power2.inOut' }, '+=0.1')
       .to(cadresRef.current[salle.id], { opacity: 0, duration: 0.8, ease: 'power2.inOut' }, '<0.2')
       .to(pageRef.current, { opacity: 0, duration: 0.6, ease: 'power2.inOut' }, '<0.25')
@@ -200,48 +195,17 @@ export default function Plan() {
   }
 
   return (
-    <section className="flex h-[100dvh] flex-col overflow-hidden bg-[#f6f2ea] pt-14 md:pt-16">
+    <section className="flex h-[100dvh] flex-col overflow-hidden bg-[#f6f2ea] pt-24 md:pt-20">
       <div ref={pageRef} className="flex min-h-0 flex-1 flex-col">
-        {/* En-tête du plan : titre à gauche, légende ou salle survolée à droite */}
         <div className="flex h-14 shrink-0 items-center justify-between gap-6 px-4 md:h-16 md:px-8">
           <div className="min-w-0">
-            <h1 className="font-serif text-xl leading-tight text-[#2b2520] md:text-2xl">Plan du musée</h1>
-            <p className="truncate text-[11px] uppercase tracking-[0.18em] text-[#6b6157]">
+            <h1 className="font-mono text-xl leading-tight text-black font-semibold md:text-2xl uppercase">Plan du musée</h1>
+            <p className="text-sm uppercase text-black">
               Niveau 0 · {SALLES.length} salles · choisissez une œuvre
             </p>
           </div>
-
-          <div className="hidden min-w-0 items-center gap-6 text-sm md:flex" aria-hidden="true">
-            {salleCible ? (
-              <p className="plan-apparition truncate text-[#2b2520]" key={salleCible.id}>
-                <span className="mr-2 text-[11px] uppercase tracking-[0.18em] text-[#b45309]">
-                  Salle {salleCible.numero}
-                </span>
-                <span className="font-serif text-lg">{salleCible.nom}</span>
-                <span className="ml-3 text-[#6b6157]">
-                  {salleCible.nb} invention{salleCible.nb > 1 ? 's' : ''} · Entrer →
-                </span>
-              </p>
-            ) : (
-              <ul className="plan-apparition flex items-center gap-6 text-[12px] text-[#6b6157]">
-                <li className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full border-2 border-white bg-[#d9622b] shadow-[0_0_0_3px_rgba(217,98,43,0.2)]" />
-                  Vous êtes ici
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-6 border-t-2 border-dotted border-[#d9622b]" />
-                  Parcours
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="h-3 w-4 rounded-[1px] border-2 border-[#2b2520] bg-[#faf7f1]" />
-                  Œuvre exposée
-                </li>
-              </ul>
-            )}
-          </div>
         </div>
 
-        {/* Feuille du plan */}
         <div className="min-h-0 flex-1 px-2 pb-2 md:px-6 md:pb-6">
           <div ref={zoneRef} className="plan-feuille relative h-full w-full overflow-hidden rounded-xl md:rounded-2xl">
             <svg
@@ -255,12 +219,8 @@ export default function Plan() {
                 <filter id="plan-ombre" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="7" />
                 </filter>
-                <pattern id="plan-hachures" width="12" height="12" patternUnits="userSpaceOnUse">
-                  <path d="M0 12 L12 0" stroke={ENCRE} strokeOpacity="0.35" strokeWidth="1.2" />
-                </pattern>
               </defs>
 
-              {/* Architecture (dessinée en paysage, tournée en portrait) */}
               <g
                 aria-hidden="true"
                 transform={portrait ? `matrix(0 1 -1 0 ${LARGEUR_GEO} 0)` : undefined}
@@ -281,23 +241,6 @@ export default function Plan() {
                   />
                 ))}
 
-                {/* Mobilier du hall */}
-                <path d={MOBILIER.accueil} fill="#ece4d6" stroke={ENCRE} strokeWidth="2" />
-                <rect {...MOBILIER.escalier} fill="url(#plan-hachures)" stroke={ENCRE} strokeWidth="2" />
-                <path d={MOBILIER.boutique} stroke={ENCRE} strokeOpacity="0.45" strokeWidth="6" />
-                <path d={MARCHES} stroke={ENCRE} strokeOpacity="0.5" strokeWidth="2" />
-
-                {/* Portes, cimaises, murs */}
-                <g fill="none" stroke={ENCRE} strokeOpacity="0.45" strokeWidth="1.5">
-                  {PORTES.map((d) => (
-                    <path key={d} d={d} />
-                  ))}
-                </g>
-                <g stroke={ENCRE} strokeWidth="9" strokeLinecap="square" fill="none">
-                  {CIMAISES.map((d) => (
-                    <path key={d} d={d} />
-                  ))}
-                </g>
                 <g stroke={ENCRE} strokeWidth="7" strokeLinecap="square" fill="none">
                   {MURS_INTERIEURS.map((d) => (
                     <path key={d} d={d} />
@@ -306,49 +249,6 @@ export default function Plan() {
                 <path d={MUR_EXTERIEUR} fill="none" stroke={ENCRE} strokeWidth="16" strokeLinejoin="miter" />
               </g>
 
-              {/* Signalétique (toujours lisible, quelle que soit l'orientation) */}
-              <g aria-hidden="true" fill="#7a6f63" fontSize={fsPetit} letterSpacing="0.18em" textAnchor="middle">
-                {SIGNALETIQUE.map(({ texte, x, y, axe, portrait: enPortrait }) => {
-                  const p = portrait && enPortrait ? enPortrait : orienter({ x, y }, portrait)
-                  return (
-                    <text
-                      key={texte + x}
-                      x={p.x}
-                      y={p.y}
-                      transform={axe && portrait ? `rotate(90 ${p.x} ${p.y})` : undefined}
-                      dominantBaseline="middle"
-                    >
-                      {texte.toUpperCase()}
-                    </text>
-                  )
-                })}
-              </g>
-
-              {/* Boussole : le nord tourne avec le bâtiment */}
-              {(() => {
-                const p = orienter(BOUSSOLE, portrait)
-                const r = Math.max(26, 18 / echelle)
-                return (
-                  <g aria-hidden="true" transform={`translate(${p.x} ${p.y})`}>
-                    <circle r={r} fill="none" stroke={ENCRE} strokeOpacity="0.35" strokeWidth="1.5" />
-                    <g transform={portrait ? 'rotate(90)' : undefined}>
-                      <path d={`M0 ${-r * 0.8} L${r * 0.28} ${r * 0.25} L0 0 L${-r * 0.28} ${r * 0.25} Z`} fill={ENCRE} />
-                    </g>
-                    <text
-                      x={portrait ? r + fsPetit * 0.9 : 0}
-                      y={portrait ? 0 : -r - fsPetit * 0.6}
-                      fontSize={fsPetit}
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                      fill={ENCRE}
-                    >
-                      N
-                    </text>
-                  </g>
-                )
-              })()}
-
-              {/* Parcours prévu vers la salle survolée ou choisie */}
               {route && (
                 <path
                   key={`${cible}-${portrait}`}
@@ -365,7 +265,6 @@ export default function Plan() {
                 />
               )}
 
-              {/* Les œuvres : une par salle, toutes au même format */}
               {SALLES.map((s) => {
                 const { centre, cartelAuDessus } = placements[s.id]
                 const x = centre.x - TABLEAU.w / 2
@@ -436,19 +335,32 @@ export default function Plan() {
                           vectorEffect="non-scaling-stroke"
                         />
                       )}
-                      {/* Cartel */}
+                      <g
+                        className="plan-aller"
+                        transform={`translate(${centre.x} ${centre.y}) scale(${tailleBouton})`}
+                        aria-hidden="true"
+                      >
+                        <rect x="-46" y="-17" width="92" height="34" fill={ENCRE} />
+                        <text
+                          y="1"
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          fontSize="15"
+                          fill="#f6f2ea"
+                        >
+                          Aller
+                        </text>
+                      </g>
                       <text textAnchor="middle" aria-hidden="true">
                         <tspan
                           x={centre.x}
                           y={yCartel[0]}
                           fontSize={fsPetit}
-                          letterSpacing="0.2em"
-                          fill={actif ? '#b45309' : '#7a6f63'}
-                          className="plan-transition-couleur"
+                          fill="#7a6f63"
                         >
                           SALLE {s.numero}
                         </tspan>
-                        <tspan x={centre.x} y={yCartel[1]} fontSize={fs} fontFamily={SERIF} fill={ENCRE}>
+                        <tspan x={centre.x} y={yCartel[1]} fontSize={fs} fontWeight="normal" fill={ENCRE}>
                           {s.nom}
                         </tspan>
                       </text>
@@ -457,10 +369,26 @@ export default function Plan() {
                 )
               })}
 
-              {/* Vous êtes ici */}
               <g ref={pinRef} aria-hidden="true" className="pointer-events-none">
-                <circle r={rayonPin * 2.2} fill={ACCENT} className="plan-pin-halo" />
-                <circle r={rayonPin} fill={ACCENT} stroke="#fff" strokeWidth={rayonPin * 0.32} />
+                <g transform={`scale(${tailleBonhomme})`}>
+                  <ellipse cx="0" cy="1" rx="11" ry="3" fill={ENCRE} opacity="0.15" />
+                  <g
+                    fill="none"
+                    stroke={ENCRE}
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path ref={(el) => (membresRef.current.jambeG = el)} d="M0 -14 L-6 0" />
+                    <path ref={(el) => (membresRef.current.jambeD = el)} d="M0 -14 L6 0" />
+                    <g ref={(el) => (membresRef.current.corps = el)}>
+                      <path d="M0 -14 V-28" />
+                      <path ref={(el) => (membresRef.current.brasG = el)} d="M0 -24 L-8 -16" />
+                      <path ref={(el) => (membresRef.current.brasD = el)} d="M0 -24 L8 -16" />
+                      <circle cx="0" cy="-34" r="5.5" fill={ACCENT} stroke={ENCRE} strokeWidth="2.5" />
+                    </g>
+                  </g>
+                </g>
               </g>
             </svg>
           </div>
