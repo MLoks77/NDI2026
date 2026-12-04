@@ -48,7 +48,7 @@ export default function ItemDetails() {
 
   if (!inv) {
     return (
-      <section className="min-h-[100dvh] bg-[#f6f2ea] px-6 pb-16 pt-32 text-center">
+      <section className="min-h-dvh bg-[#f6f2ea] px-6 pb-16 pt-32 text-center">
         <h1 className="font-serif text-4xl text-[#2b2520]">Œuvre introuvable</h1>
         <p className="mt-4 text-[#5c534a]">Vous vous êtes trompé de Musée.</p>
         <Link to="/plan" className="mt-8 inline-flex items-center gap-2 text-[#b45309] underline underline-offset-4">
@@ -66,7 +66,7 @@ export default function ItemDetails() {
   const urlSalle = `/plan/${salle.id}`
 
   return (
-    <div ref={racineRef} className="min-h-[100dvh] bg-[#f6f2ea]">
+    <div ref={racineRef} className="min-h-dvh bg-[#f6f2ea]">
       <Header
         className="fiche-banniere"
         surtitre={`Salle ${numero(salle.id)} · ${salle.nom}`}
@@ -162,12 +162,12 @@ export default function ItemDetails() {
                       to={`/plan/${s.idCategorie}/${s.id}`}
                       className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b45309]"
                     >
-                      <div className="overflow-hidden rounded-[2px] bg-[#26211d] p-1.5">
+                      <div className="overflow-hidden rounded-xs bg-[#26211d] p-1.5">
                         <img
                           src={v.image}
                           alt=""
                           loading="lazy"
-                          className="aspect-[4/3] w-full object-cover"
+                          className="aspect-4/3 w-full object-cover"
                         />
                       </div>
                       <p className="mt-3 text-[11px] uppercase text-[#6b6157]">
