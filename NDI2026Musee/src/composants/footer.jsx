@@ -14,7 +14,6 @@ const lienClasses = ({ isActive }) =>
   }`
 
 export default function Footer() {
-  // Le plan du musée occupe toute la page : pas de pied de page
   if (useLocation().pathname === '/plan') return null
 
   return (
@@ -24,7 +23,6 @@ export default function Footer() {
       </section>
 
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-8">
-        {/* Liens vers les pages, centrés */}
         <nav aria-label="Navigation du pied de page">
           <ul className="flex flex-wrap justify-center gap-6">
             {pages.map((page) => (
@@ -41,7 +39,6 @@ export default function Footer() {
           </ul>
         </nav>
 
-        {/* Ligne de séparation à opacité réduite */}
         <hr className="w-full border-t border-[#5c534a] opacity-20" />
 
         <img src={logo} alt="Musée 2006 — 2046" className="h-16 w-auto" />

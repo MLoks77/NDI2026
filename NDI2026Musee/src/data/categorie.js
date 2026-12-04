@@ -1,5 +1,3 @@
-// Images : photographies libres de Wikimedia Commons (crédit et licence obligatoires,
-// affichés sur la page de chaque salle). Pour les remplacer, changer image + credit.
 const commons = (fichier) =>
     `https://thumb.wikimedia.org/wikipedia/commons/thumb/${fichier}/960px-${fichier.split('/').pop()}`
 

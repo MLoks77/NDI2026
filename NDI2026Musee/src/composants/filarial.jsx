@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 
-// Fil d'Ariane. etapes : [{ nom, url }], la dernière est la page courante (sans url).
 export default function FilArial({ etapes = [] }) {
   return (
     <nav aria-label="Fil d'Ariane">

@@ -1,7 +1,6 @@
 import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
-// les routes
 import Navbar from './composants/navbar.jsx'
 import Footer from './composants/footer.jsx'
 import Accueil from './pages/Accueil.jsx'

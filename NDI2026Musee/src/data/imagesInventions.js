@@ -1,7 +1,5 @@
 import { categorie } from './categorie.js'
 
-// Photographies libres (Wikimedia Commons) des inventions réelles, par id d'invention.
-// Les inventions fictives, ou sans photo libre, reprennent la photo de leur salle.
 const COMMONS = 'https://commons.wikimedia.org/wiki/File:'
 
 const images = {
@@ -52,7 +50,6 @@ const images = {
     },
 }
 
-// Visuel à afficher pour une invention : sa photo, sinon celle de sa salle (illustration: true)
 export const visuelInvention = (inv) => {
     if (images[inv.id]) return { ...images[inv.id], illustration: false }
     const salle = categorie.find((c) => c.id === inv.idCategorie)

@@ -78,7 +78,7 @@ export const invention = [
     },
     {
         id: 8,
-        nom: "Prothèse bionique",
+        nom: "Prothèse Bionique",
         date: "2010",
         provenance: "États-Unis",
         idInventeur: 8,
