@@ -1,3 +1,5 @@
+// Panneau de gauche de la carte : inventions du pays choisi, en ordre chronologique
+
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaTimes } from 'react-icons/fa'
@@ -5,8 +7,6 @@ import { FaArrowRightLong } from 'react-icons/fa6'
 import OptionWheel from '../OptionWheel.jsx'
 import { animationsReduites, inventionsParPays } from './carteOutils.js'
 
-// Panneau de gauche : inventions du pays choisi, en roue, de la plus ancienne à la plus récente.
-// À rendre avec key={pays.cle} pour repartir de la première invention à chaque pays.
 export default function ListeInventions({ pays, onFermer }) {
   const [index, setIndex] = useState(0)
   const inventions = inventionsParPays[pays.id] ?? []
@@ -20,7 +20,7 @@ export default function ListeInventions({ pays, onFermer }) {
     >
       <div className="flex items-start justify-between gap-4 px-8">
         <div aria-live="polite">
-          <h2 id="titre-pays" className="font-serif text-3xl">
+          <h2 id="titre-pays" className=" text-3xl">
             {pays.nom}
           </h2>
           <p className="mt-1 text-sm text-white/70">

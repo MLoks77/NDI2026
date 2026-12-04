@@ -1,3 +1,5 @@
+// Frise chronologique horizontale des œuvres d'une salle
+
 import { Fragment, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { FaArrowLeftLong, FaArrowRightLong } from 'react-icons/fa6'

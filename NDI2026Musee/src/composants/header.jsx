@@ -1,3 +1,5 @@
+// Bannière de haut de page : image de fond, surtitre, titre et sous-titre
+
 import pattern from '../images/pattern.svg'
 
 export default function Header({ surtitre, titre, sousTitre, image = pattern, className = "" }) {

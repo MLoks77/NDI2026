@@ -1,8 +1,7 @@
+// Page crédits : tableau des membres de l'équipe
+
 import pattern from '../images/pattern.svg'
 
-// Membres de l'équipe : ajouter une ligne par personne.
-// lien : URL complète (portfolio, LinkedIn, GitHub…), ou '' s'il n'y en a pas.
-// texteLien : texte affiché pour le lien (facultatif).
 const membres = [
   { prenom: 'Maxime', nom: 'Derènes', formation: 'MMI 3', lien: 'https://www.linkedin.com/in/maxime-derènes-9b997932a/', texteLien: 'linkedin' },
   { prenom: 'Sébastian', nom: 'Chisiu', formation: 'MMI 3', lien: 'https://www.linkedin.com/in/sebastian-chisiu-a115bb338/', texteLien: "linkedin" },

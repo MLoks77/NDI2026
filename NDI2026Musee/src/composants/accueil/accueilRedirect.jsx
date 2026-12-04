@@ -1,3 +1,5 @@
+// Accueil : trois grandes cases images menant vers les pages du musée
+
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
@@ -38,7 +40,6 @@ const cases = [
 export default function AccueilRedirect() {
   const racineRef = useRef(null)
 
-  // Apparition des cases quand la section arrive à l'écran, l'une après l'autre
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
@@ -49,10 +50,10 @@ export default function AccueilRedirect() {
         duration: 0.9,
         ease: 'power3.out',
         stagger: 0.15,
-        clearProps: 'transform,opacity', // rend la main au CSS (effet de survol)
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: racineRef.current,
-          start: 'top 75%', // quand le haut de la section atteint 75 % de l'écran
+          start: 'top 75%',
           once: true,
         },
       })
@@ -93,14 +94,13 @@ export default function AccueilRedirect() {
                 />
               )}
 
-             
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent"
               />
 
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <h3 className="font-serif text-2xl sm:text-3xl">{c.titre}</h3>
+                <h3 className="text-2xl sm:text-3xl">{c.titre}</h3>
                 <p className="mt-2 text-sm text-white/85">{c.texte}</p>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium">
                   Découvrir

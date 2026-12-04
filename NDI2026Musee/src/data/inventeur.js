@@ -1,3 +1,5 @@
+// Les inventeurs et inventrices liés aux œuvres
+
 export const inventeur = [
     {
         id: 1,

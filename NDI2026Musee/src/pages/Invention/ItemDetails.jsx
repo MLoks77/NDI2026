@@ -1,3 +1,5 @@
+// Page d'une œuvre : fiche détaillée d'une invention
+
 import { useLayoutEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import gsap from 'gsap'
@@ -95,7 +97,7 @@ export default function ItemDetails() {
 
           <div className="mt-8 grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)] md:gap-14">
             <div className="fiche-texte">
-              <p className="font-mono text-4xl leading-tight text-[#2b2520] sm:text-5xl">{inv.nom}</p>
+              <p className="uppercase text-4xl leading-tight text-[#2b2520] sm:text-5xl">{inv.nom}</p>
               <p className="mt-3 inline-block border border-black px-3 py-1 text-[12px] uppercase tracking-[0.16em] text-[#5c534a]">
                 {inv.motClé}
               </p>
@@ -130,13 +132,13 @@ export default function ItemDetails() {
 
             <div className="fiche-image">
               <Cadre image={visuel.image} alt={visuel.alt}>
-                <span className="absolute -bottom-4 -right-3 z-10 border border-[#2b2520] bg-[#f6f2ea] px-3 py-1 font-mono font-bold text-lg text-[#2b2520] shadow-sm">
+                <span className="absolute -bottom-4 -right-3 z-10 border border-[#2b2520] bg-[#f6f2ea] px-3 py-1 uppercase font-bold text-lg text-[#2b2520] shadow-sm">
                   <span className="sr-only">Date : </span>
                   {inv.date}
                 </span>
               </Cadre>
               {visuel.illustration && (
-                <p className="mt-2 text-xs italic text-[#6b6157]">
+                <p className="mt-5 text-xs italic text-[#6b6157]">
                   {fictive
                     ? "Aucune photographie : ce souvenir vient de 2046 et son image s'est effacée."
                     : "Image d'illustration de la salle, en attendant une photographie libre de droits."}
@@ -148,7 +150,7 @@ export default function ItemDetails() {
           <hr className="mt-14 border-t border-[#2b2520]/15" />
 
           <section aria-labelledby="titre-suggestions" className="mt-8">
-            <h2 id="titre-suggestions" className="font-mono text-2xl text-[#2b2520]">
+            <h2 id="titre-suggestions" className="uppercase text-2xl text-[#2b2520]">
               Découvrez également
             </h2>
             <ul className="mt-6 grid gap-6 sm:grid-cols-3">

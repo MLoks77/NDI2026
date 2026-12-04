@@ -1,3 +1,5 @@
+// Pied de page : liens vers les pages et logo (masqué sur le plan et la carte)
+
 import { NavLink, useLocation } from 'react-router-dom'
 import logo from '../images/logo-512.png'
 

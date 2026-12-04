@@ -1,6 +1,7 @@
+// Pointillés du trajet vers la salle survolée ou choisie
+
 import { ACCENT } from './planOutils.js'
 
-// Pointillés du trajet vers la salle survolée ou choisie
 export default function Itineraire({ route }) {
   return (
     <path

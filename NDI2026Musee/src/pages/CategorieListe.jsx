@@ -1,3 +1,5 @@
+// Page des catégories : liste des salles thématiques du musée
+
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'

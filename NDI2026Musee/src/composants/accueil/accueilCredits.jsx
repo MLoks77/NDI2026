@@ -1,3 +1,5 @@
+// Accueil : présentation de l'équipe et lien vers les crédits
+
 import { Link } from 'react-router-dom'
 import { FaArrowRightLong } from 'react-icons/fa6'
 import pattern from '../../images/pattern.svg'
@@ -11,7 +13,8 @@ export default function AccueilCredits() {
     >
       <div className="mx-auto w-full max-w-352 bg-white">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center px-6 py-24 text-center">
-          <h2 id="titre-accueil-credits" className="font-serif text-3xl text-[#2b2520] sm:text-4xl">
+          <h2 id="titre-accueil-credits" className="
+           text-3xl text-[#2b2520] sm:text-4xl">
             Les voyageurs du temps
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5c534a] sm:text-lg">

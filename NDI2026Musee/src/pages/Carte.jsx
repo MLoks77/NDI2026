@@ -1,3 +1,5 @@
+// Page carte : carte du monde interactive des inventions par pays
+
 import { useCallback, useRef, useState } from 'react'
 import {
   LARGEUR_MONDE, cadragePays, copiesVisibles, paysParCle,
@@ -15,7 +17,6 @@ export default function Carte() {
   const { taille, vue, zoomer, allerVers } = useZoomCarte(svgRef)
   const [selection, setSelection] = useState(null)
 
-  // Clic sur un pays : on le sélectionne et on zoome dessus ; re-clic : on annule
   const basculer = useCallback(
     (cle, copie) => {
       if (selection === cle) {
@@ -32,7 +33,6 @@ export default function Carte() {
   const { copies, centrale } = copiesVisibles(vue, taille.l)
   const paysChoisi = paysParCle(selection)
 
-  // Océan plus sombre quand un pays est sélectionné
   const ocean = paysChoisi
     ? { fond: 'bg-[#0f1a24]', remplissage: 'fill-[#0f1a24]' }
     : { fond: 'bg-[#1f3a52]', remplissage: 'fill-[#1f3a52]' }

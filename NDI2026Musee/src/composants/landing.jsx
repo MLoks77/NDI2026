@@ -1,10 +1,11 @@
+// Écran d'accueil : vidéo de fond, titre et accès au musée
+
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaPause, FaPlay } from 'react-icons/fa'
 import { FaArrowRightLong } from 'react-icons/fa6'
 import LandingVideo from '../videos/Landing.mp4'
 
-// Pas de lecture automatique si l'utilisateur a demandé moins d'animations
 const mouvementReduit =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -13,7 +14,6 @@ export default function Landing() {
   const videoRef = useRef(null)
   const [enLecture, setEnLecture] = useState(!mouvementReduit)
 
-  // Bouton pause / lecture : obligatoire pour une vidéo qui démarre seule (WCAG 2.2.2)
   const basculerLecture = () => {
     const video = videoRef.current
     if (video.paused) {

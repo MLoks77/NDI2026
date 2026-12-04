@@ -19,13 +19,11 @@ export const Y_HAUT = projection([0, LAT_NORD])[1]
 export const Y_BAS = projection([0, LAT_SUD])[1]
 const HAUTEUR_MONDE = Y_BAS - Y_HAUT
 
-// Zoom minimum : le monde remplit toute la hauteur ; maximum : ZOOM_MAX fois plus
 export const echellesZoom = (h) => [h / HAUTEUR_MONDE, (h / HAUTEUR_MONDE) * ZOOM_MAX]
 
 export const animationsReduites = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Partie principale d'un pays (ex. la France sans la Guyane), pour centrer le zoom
 const partiePrincipale = (p) => {
   if (p.geometry.type !== 'MultiPolygon') return p
   return p.geometry.coordinates
@@ -33,7 +31,6 @@ const partiePrincipale = (p) => {
     .reduce((a, b) => (geoArea(b) > geoArea(a) ? b : a))
 }
 
-// Inventions rangées par pays (code ISO), dans l'ordre chronologique
 export const inventionsParPays = {}
 for (const inv of invention) {
   const code = codesPays[inv.provenance]
@@ -47,7 +44,6 @@ for (const liste of Object.values(inventionsParPays)) {
   liste.sort((a, b) => Number(a.date) - Number(b.date) || a.nom.localeCompare(b.nom))
 }
 
-// Pays dessinés (sans l'Antarctique). cle = position dans ce tableau.
 export const pays = feature(monde, monde.objects.countries)
   .features.filter((p) => p.properties.name !== 'Antarctica')
   .map((p, i) => {
@@ -66,7 +62,6 @@ export const pays = feature(monde, monde.objects.countries)
 export const paysParCle = (cle) => (cle === null ? undefined : pays[Number(cle)])
 export const paysAvecInventions = pays.filter((p) => p.nombre > 0)
 
-// Copies du monde visibles à l'écran (la carte se répète à l'horizontale)
 export const copiesVisibles = (vue, largeurEcran) => {
   const largeurCopie = LARGEUR_MONDE * vue.k
   const copies = []
@@ -79,7 +74,6 @@ export const copiesVisibles = (vue, largeurEcran) => {
   return { copies, centrale }
 }
 
-// Cadrage pour zoomer « un peu » sur un pays (la moitié de ce qui le ferait remplir l'écran)
 export const cadragePays = (p, copie, { l, h }) => {
   const [zoomMin, zoomMax] = echellesZoom(h)
   const [[x0, y0], [x1, y1]] = p.bornes

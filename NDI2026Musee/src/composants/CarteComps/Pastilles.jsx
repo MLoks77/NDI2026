@@ -1,7 +1,7 @@
+// Pastilles du nombre d'inventions au centre des pays
+
 import { LARGEUR_MONDE, paysAvecInventions } from './carteOutils.js'
 
-// Nombre d'inventions au centre des pays concernés, en coordonnées écran :
-// taille constante quel que soit le zoom. Le clic passe au pays dessous.
 export default function Pastilles({ copies, vue, selection }) {
   return (
     <g aria-hidden="true" className="pointer-events-none">

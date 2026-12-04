@@ -1,9 +1,8 @@
+// Une copie du monde en SVG, avec les pays cliquables
+
 import { memo } from 'react'
 import { pays } from './carteOutils.js'
 
-// Une copie du monde. memo : elle ne se redessine pas pendant le zoom,
-// seulement quand la sélection change. Seule la copie « interactif » est
-// utilisable au clavier et lue par les lecteurs d'écran.
 const Monde = memo(function Monde({ copie, selection, interactif, onChoisir }) {
   return pays.map((p) => {
     const sombre = selection !== null && selection !== p.cle

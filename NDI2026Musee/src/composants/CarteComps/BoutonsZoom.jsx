@@ -1,3 +1,5 @@
+// Boutons + et − pour zoomer et dézoomer la carte
+
 import { FaMinus, FaPlus } from 'react-icons/fa'
 
 const classesBouton =

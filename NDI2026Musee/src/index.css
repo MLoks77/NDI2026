@@ -1,6 +1,7 @@
+/* Styles globaux : Tailwind, curseur des boutons et décor du plan du musée */
+
 @import "tailwindcss";
 
-/* Tailwind 4 ne met plus de curseur « main » sur les boutons : on le rétablit partout */
 @layer base {
   button:not(:disabled),
   [role='button']:not([aria-disabled='true']) {

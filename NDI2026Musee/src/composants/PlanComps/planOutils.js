@@ -12,7 +12,6 @@ export const SALLES = categorie.map((c) => ({
   nb: invention.filter((i) => i.idCategorie === c.id).length,
 }))
 
-// Dernier lieu visité (hall ou numéro de salle), gardé pendant la session
 const CLE_LIEU = 'musee-lieu'
 export const lireLieu = () => {
   try {
@@ -38,7 +37,6 @@ export const pointsDuLieu = (lieu, portrait) =>
     ? { arret: orienter(HALL.arret, portrait), galerie: orienter(HALL.galerie, portrait) }
     : placerSalle(lieu, portrait)
 
-// Ligne brisée aux angles arrondis, échantillonnée pour pouvoir la parcourir
 const cheminArrondi = (points, rayon) => {
   const pts = points.filter(
     (p, i) => i === 0 || Math.hypot(p.x - points[i - 1].x, p.y - points[i - 1].y) > 1,
@@ -74,14 +72,12 @@ const cheminArrondi = (points, rayon) => {
   }
 }
 
-// Trajet d'un lieu à un autre en passant par la galerie
 export const trajet = (de, vers, portrait) => {
   const a = pointsDuLieu(de, portrait)
   const b = pointsDuLieu(vers, portrait)
   return cheminArrondi([a.arret, a.galerie, b.galerie, b.arret], 46)
 }
 
-// Point situé à la distance d le long d'un trajet
 export const pointA = ({ ech, longueurs }, d) => {
   let i = 1
   while (i < longueurs.length - 1 && longueurs[i] < d) i++

@@ -1,3 +1,5 @@
+// Page plan : plan interactif du musée, le visiteur marche jusqu'à la salle choisie
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -62,7 +64,6 @@ export default function Plan() {
   const cible = destination ?? survol
   const route = cible !== null && cible !== lieu ? trajet(lieu, cible, portrait) : null
 
-  // Clic sur une salle : le bonhomme marche jusqu'à elle, puis fondu et changement de page
   const visiter = (salle) => {
     if (destination !== null) return
     const url = `/plan/${salle.id}`

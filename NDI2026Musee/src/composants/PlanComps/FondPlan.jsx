@@ -1,9 +1,10 @@
+// Le bâtiment du plan : sols, salles cliquables et murs
+
 import {
   LARGEUR_GEO, MURS_INTERIEURS, MUR_EXTERIEUR, SALLES_PLAN, SOL_BATIMENT, SOL_GALERIE, SOL_HALL,
 } from '../../data/planMusee.js'
 import { ENCRE, SALLES } from './planOutils.js'
 
-// Le bâtiment : sols, sols des salles (cliquables) et murs
 export default function FondPlan({ portrait, cible, onSurvol, onVisiter }) {
   return (
     <g

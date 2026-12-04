@@ -1,8 +1,8 @@
+// Le tableau d'une salle sur le plan : cadre, image et cartel
+
 import { TABLEAU } from '../../data/planMusee.js'
 import { ENCRE } from './planOutils.js'
 
-// Le tableau d'une salle : cadre, image, cartel (numéro + nom).
-// refCadre / refImage : pour que le plan puisse animer le fondu en entrant dans la salle.
 export default function OeuvreSalle({
   salle,
   placement,

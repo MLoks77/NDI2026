@@ -1,7 +1,7 @@
+// Le visiteur qui marche sur le plan du musée
+
 import { ACCENT, ENCRE } from './planOutils.js'
 
-// Le visiteur qui marche sur le plan.
-// refPin : position du bonhomme ; enregistrerMembre(nom, el) : bras, jambes et corps animés.
 export default function Bonhomme({ refPin, enregistrerMembre, taille }) {
   return (
     <g ref={refPin} aria-hidden="true" className="pointer-events-none">

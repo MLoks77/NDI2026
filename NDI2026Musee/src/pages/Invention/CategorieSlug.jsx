@@ -1,3 +1,5 @@
+// Page d'une salle : présentation et frise de ses œuvres
+
 import { useLayoutEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import gsap from 'gsap'
@@ -53,7 +55,7 @@ export default function CategorieSlug() {
   if (!salle) {
     return (
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-32 text-center">
-        <h1 className="font-serif text-4xl">Salle introuvable</h1>
+        <h1 className=" text-4xl">Salle introuvable</h1>
         <p className="mt-4 text-[#5c534a]">
           Ce souvenir du futur s'est effacé… Retournez au plan pour choisir une autre salle.
         </p>
@@ -83,7 +85,7 @@ export default function CategorieSlug() {
             Salle {String(salle.id).padStart(2, '0')}
             {annees.length > 0 && ` · ${Math.min(...annees)} → ${Math.max(...annees)}`}
           </p>
-          <h1 className="font-mono font-bold mt-3 text-4xl sm:text-5xl">{salle.nom}</h1>
+          <h1 className="font-bold mt-3 text-4xl sm:text-5xl">{salle.nom}</h1>
           <p className="mt-4 text-lg text-[#5c534a]">{salle.description}</p>
           <p className="mt-4 text-lg text-black font-bold">
             {items.length} invention{items.length > 1 ? 's' : ''}

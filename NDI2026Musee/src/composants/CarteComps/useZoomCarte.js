@@ -10,7 +10,6 @@ export function useZoomCarte(svgRef) {
   const [taille, setTaille] = useState({ l: 0, h: 0 })
   const [vue, setVue] = useState(zoomIdentity)
 
-  // Suit la taille de la carte
   useEffect(() => {
     const observateur = new ResizeObserver(([entree]) => {
       const { width, height } = entree.contentRect
@@ -20,7 +19,6 @@ export function useZoomCarte(svgRef) {
     return () => observateur.disconnect()
   }, [svgRef])
 
-  // (Re)configure le zoom à chaque changement de taille
   useEffect(() => {
     const { l, h } = taille
     if (!l || !h) return
@@ -29,14 +27,13 @@ export function useZoomCarte(svgRef) {
     const comportement = d3Zoom()
       .extent([[0, 0], [l, h]])
       .scaleExtent([zoomMin, zoomMax])
-      .translateExtent([[-Infinity, Y_HAUT], [Infinity, Y_BAS]]) // infini à l'horizontale
+      .translateExtent([[-Infinity, Y_HAUT], [Infinity, Y_BAS]])
       .on('zoom', (e) => setVue(e.transform))
 
     const svg = select(svgRef.current)
     svg.call(comportement).on('dblclick.zoom', null)
     zoomRef.current = comportement
 
-    // Première fois : monde centré. Redimensionnement : on garde la vue.
     const actuelle = zoomTransform(svgRef.current)
     const premiereFois = actuelle.k === 1 && actuelle.x === 0 && actuelle.y === 0
     const k = premiereFois ? zoomMin : Math.max(actuelle.k, zoomMin)
@@ -52,7 +49,6 @@ export function useZoomCarte(svgRef) {
     [svgRef],
   )
 
-  // Va vers un cadrage { x, y, k }, animé sauf si les animations sont réduites
   const allerVers = useCallback(
     ({ x, y, k }) => {
       const cible = zoomIdentity.translate(x, y).scale(k)

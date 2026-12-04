@@ -1,3 +1,5 @@
+// Les salles thématiques du musée (catégories) et leurs images
+
 const commons = (fichier) =>
     `https://thumb.wikimedia.org/wikipedia/commons/thumb/${fichier}/960px-${fichier.split('/').pop()}`
 

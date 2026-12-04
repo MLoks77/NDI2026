@@ -1,3 +1,5 @@
+// Page d'accueil : landing, redirections, présentation et crédits
+
 import Landing from "../composants/landing"
 import AccueilRedirect from "../composants/accueil/accueilRedirect"
 import AccueilInfos from "../composants/accueil/accueilInfos"
