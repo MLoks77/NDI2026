@@ -10,7 +10,6 @@ import {
 
 const ENCRE = '#2b2520'
 const ACCENT = '#d9622b'
-const SERIF = 'ui-serif, Georgia, Cambria, "Times New Roman", serif'
 
 const SALLES = categorie.map((c) => ({
   ...c,
@@ -200,8 +199,8 @@ export default function Plan() {
       <div ref={pageRef} className="flex min-h-0 flex-1 flex-col">
         <div className="flex h-14 shrink-0 items-center justify-between gap-6 px-4 md:h-16 md:px-8">
           <div className="min-w-0">
-            <h1 className="font-serif text-xl leading-tight text-[#2b2520] md:text-2xl">Plan du musée</h1>
-            <p className="truncate text-[11px] uppercase tracking-[0.18em] text-[#6b6157]">
+            <h1 className="font-mono text-xl leading-tight text-black font-semibold md:text-2xl uppercase">Plan du musée</h1>
+            <p className="text-sm uppercase text-black">
               Niveau 0 · {SALLES.length} salles · choisissez une œuvre
             </p>
           </div>
@@ -341,16 +340,15 @@ export default function Plan() {
                         transform={`translate(${centre.x} ${centre.y}) scale(${tailleBouton})`}
                         aria-hidden="true"
                       >
-                        <rect x="-46" y="-17" width="92" height="34" rx="17" fill={ENCRE} />
+                        <rect x="-46" y="-17" width="92" height="34" fill={ENCRE} />
                         <text
                           y="1"
                           textAnchor="middle"
                           dominantBaseline="middle"
                           fontSize="15"
-                          letterSpacing="0.08em"
                           fill="#f6f2ea"
                         >
-                          Aller →
+                          Aller
                         </text>
                       </g>
                       <text textAnchor="middle" aria-hidden="true">
@@ -358,13 +356,11 @@ export default function Plan() {
                           x={centre.x}
                           y={yCartel[0]}
                           fontSize={fsPetit}
-                          letterSpacing="0.2em"
-                          fill={actif ? '#b45309' : '#7a6f63'}
-                          className="plan-transition-couleur"
+                          fill="#7a6f63"
                         >
                           SALLE {s.numero}
                         </tspan>
-                        <tspan x={centre.x} y={yCartel[1]} fontSize={fs} fontFamily={SERIF} fill={ENCRE}>
+                        <tspan x={centre.x} y={yCartel[1]} fontSize={fs} fontWeight="normal" fill={ENCRE}>
                           {s.nom}
                         </tspan>
                       </text>

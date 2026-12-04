@@ -21,22 +21,10 @@
 }
 .plan-oeuvre-image {
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .plan-oeuvre-image.est-chargee {
   opacity: 1;
-}
-.plan-oeuvre[data-actif='true'] .plan-oeuvre-image {
-  transform: scale(1.04);
-  filter: brightness(1.06) saturate(1.06);
-}
-.plan-transition-couleur {
-  transition: fill 0.4s ease;
 }
 
 .plan-aller {
@@ -59,12 +47,8 @@
 @media (prefers-reduced-motion: reduce) {
   .plan-salle-sol,
   .plan-oeuvre-image,
-  .plan-transition-couleur,
   .plan-aller {
     transition: none;
-  }
-  .plan-oeuvre[data-actif='true'] .plan-oeuvre-image {
-    transform: none;
   }
   .plan-apparition {
     animation: none;

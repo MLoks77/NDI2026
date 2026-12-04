@@ -1,4 +1,5 @@
 import { categorie } from './categorie.js'
+import pattern from '../images/pattern.svg'
 
 const COMMONS = 'https://commons.wikimedia.org/wiki/File:'
 
@@ -52,6 +53,8 @@ const images = {
 
 export const visuelInvention = (inv) => {
     if (images[inv.id]) return { ...images[inv.id], illustration: false }
+    const futur = Number(inv.date) > 2026 || inv.description.startsWith('[fictif]')
+    if (futur) return { image: pattern, alt: '', credit: null, illustration: true, motif: true }
     const salle = categorie.find((c) => c.id === inv.idCategorie)
     return { image: salle?.image, alt: '', credit: salle?.credit, illustration: true }
 }

@@ -138,7 +138,7 @@ export default function ItemDetails() {
               {visuel.illustration && (
                 <p className="mt-2 text-xs italic text-[#6b6157]">
                   {fictive
-                    ? "Aucune photographie : ce souvenir vient de 2046. Image d'illustration de la salle."
+                    ? "Aucune photographie : ce souvenir vient de 2046 et son image s'est effacée."
                     : "Image d'illustration de la salle, en attendant une photographie libre de droits."}
                 </p>
               )}
