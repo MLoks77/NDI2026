@@ -82,7 +82,7 @@ export const invention = [
         date: "2010",
         provenance: "États-Unis",
         idInventeur: 8,
-        idCateogrie: 3,
+        idCategorie: 3,
         motClé: "Prothèses intelligentes",
         description: "Première prothèse de cheville et mollet motorisée, avec capteurs et microprocesseurs. Elle imite la marche naturelle et pousse le corps vers l'avant à chaque pas.",
         image: "img/invention/biom",

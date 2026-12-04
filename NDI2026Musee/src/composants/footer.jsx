@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import logo from '../images/logo-512.png'
 
 const pages = [
@@ -14,6 +14,9 @@ const lienClasses = ({ isActive }) =>
   }`
 
 export default function Footer() {
+  // Le plan du musée occupe toute la page : pas de pied de page
+  if (useLocation().pathname === '/plan') return null
+
   return (
     <footer className="border-t border-[#e8ddcc] bg-[#faf7f2]">
       <section className="bg-[#ffa041d3] h-3  0 w-full">
