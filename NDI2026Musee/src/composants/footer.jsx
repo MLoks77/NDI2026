@@ -10,7 +10,7 @@ const pages = [
 ]
 
 const lienClasses = ({ isActive }) =>
-  `px-1 py-1 text-sm tracking-wide transition-colors hover:text-[#6e5b45] ${
+  `px-1 py-1 text-sm tracking-wide transition-colors hover:text-black ${
     isActive ? 'text-[#6e5b45] underline underline-offset-8' : 'text-[#5c534a]'
   }`
 
