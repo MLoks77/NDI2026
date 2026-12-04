@@ -35,15 +35,6 @@
   opacity: 1;
 }
 
-.plan-aller {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.plan-oeuvre[data-actif='true'] .plan-aller {
-  opacity: 1;
-}
-
 .plan-apparition {
   animation: plan-fondu 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
@@ -54,8 +45,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .plan-salle-sol,
-  .plan-oeuvre-image,
-  .plan-aller {
+  .plan-oeuvre-image {
     transition: none;
   }
   .plan-apparition {

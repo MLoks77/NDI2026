@@ -42,11 +42,11 @@ export default function Landing() {
       <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-        <h1 className="font-serif mt-4 max-w-3xl text-4xl leading-tight sm:text-6xl">
+        <h1 className="font-serif uppercase mt-4 max-w-3xl text-4xl leading-tight sm:text-6xl">
           Les réussites de l'Humanité
         </h1>
         <p className="mt-6 max-w-xl text-base text-white/90 sm:text-lg">
-          Un aperçu sur votre futur. Découvrez les avancées des 20 prochaines années dont nous avons fait la découverte.
+          Un aperçu sur votre futur. Découvrez les avancées jusqu'en 2046 dont nous avons fait la découverte.
         </p>
         <Link
           to="/plan"
