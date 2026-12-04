@@ -68,7 +68,7 @@ export default function AccueilRedirect() {
       style={{ backgroundImage: `url(${pattern})` }}
     >
       <div className="mx-auto w-full max-w-352 bg-white">
-      <div className="mx-auto w-full max-w-7xl px-6 py-16">
+      <div className="mx-auto w-full max-w-7xl px-6 py-36">
       <h2 id="titre-explorer" className="sr-only">
         Explorer le musée
       </h2>

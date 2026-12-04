@@ -21,3 +21,4 @@ Notre mission : créer **un musée des réussites de l'Humanité entre 2006 et 2
 | [d3-geo](https://d3js.org/d3-geo) + [topojson-client](https://github.com/topojson/topojson-client) | Dessin de la carte du monde en SVG (sans clé API) |
 | [d3-zoom](https://d3js.org/d3-zoom) + [d3-selection](https://d3js.org/d3-selection) + [d3-transition](https://d3js.org/d3-transition) | Zoom (animé) et déplacement sur la carte |
 | [world-atlas](https://github.com/topojson/world-atlas) | Contours des pays (Natural Earth, domaine public) |
+| [React Bits](https://reactbits.dev) — OptionWheel | Liste en roue des inventions d'un pays sur la carte (composant copié dans `src/composants/`, licence MIT) |

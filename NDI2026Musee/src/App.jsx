@@ -11,7 +11,7 @@ import CategorieSlug from './pages/Invention/CategorieSlug.jsx'
 import ItemDetails from './pages/Invention/ItemDetails.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Carte from './pages/Carte.jsx'
-import Contact from './pages/Contact.jsx'
+import Credits from './pages/Credits.jsx'
 
 function App() {
   return (
@@ -27,7 +27,7 @@ function App() {
             <Route path="/plan/:categorieId/:itemId" element={<ItemDetails />} />
             <Route path="/carte" element={<Carte />} />
             <Route path="*" element={<NotFound />} />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/credits" element={<Credits />} />
           </Routes>
         </main>
         <Footer />

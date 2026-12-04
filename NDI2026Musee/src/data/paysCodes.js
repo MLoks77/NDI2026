@@ -1,0 +1,58 @@
+// Correspondance entre le nom français d'un pays (champ « provenance » des
+// inventions) et son code ISO 3166-1 numérique, utilisé comme identifiant
+// des pays dans world-atlas (node_modules/world-atlas/countries-110m.json).
+// Pour une nouvelle provenance : ajouter une ligne ici, avec le code à 3 chiffres.
+export const codesPays = {
+  'Afrique du Sud': '710',
+  Algérie: '012',
+  Allemagne: '276',
+  'Arabie saoudite': '682',
+  Argentine: '032',
+  Australie: '036',
+  Autriche: '040',
+  Belgique: '056',
+  Brésil: '076',
+  Canada: '124',
+  Chili: '152',
+  Chine: '156',
+  Colombie: '170',
+  'Corée du Sud': '410',
+  Danemark: '208',
+  Égypte: '818',
+  'Émirats arabes unis': '784',
+  Espagne: '724',
+  'États-Unis': '840',
+  Finlande: '246',
+  France: '250',
+  Grèce: '300',
+  Inde: '356',
+  Indonésie: '360',
+  Irlande: '372',
+  Islande: '352',
+  Israël: '376',
+  Italie: '380',
+  Japon: '392',
+  Kenya: '404',
+  Maroc: '504',
+  Mexique: '484',
+  Nigeria: '566',
+  Norvège: '578',
+  'Nouvelle-Zélande': '554',
+  'Pays-Bas': '528',
+  Pologne: '616',
+  Portugal: '620',
+  'Royaume-Uni': '826',
+  Russie: '643',
+  Sénégal: '686',
+  Suède: '752',
+  Suisse: '756',
+  Tunisie: '788',
+  Turquie: '792',
+  Ukraine: '804',
+  Vietnam: '704',
+}
+
+// Sens inverse : code ISO -> nom français (pour afficher le nom du pays cliqué)
+export const nomsPays = Object.fromEntries(
+  Object.entries(codesPays).map(([nom, code]) => [code, nom]),
+)

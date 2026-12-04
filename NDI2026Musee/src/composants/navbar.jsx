@@ -41,8 +41,8 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <Link to="/contact" className="ml-4 text-3xl bg-amber-50 p-2 rounded-full border-[#ffa041d3] border-3">
-          <MdContactSupport/>
+        <Link to="/credits" aria-label="Crédits" className="ml-4 text-3xl bg-amber-50 p-2 rounded-full border-[#ffa041d3] border-3">
+          <MdContactSupport aria-hidden="true" />
         </Link>
       </nav>
     </header>
