@@ -11,7 +11,7 @@ Notre mission : créer **un musée des réussites de l'Humanité entre 2006 et 2
 ## Utilisation de l'IA au sein du projet
 
 Au sein du projet nous avons utilisé et mis en place l'utilisation de l'IA Claude code.
-Elle nous a principalement servi sur la page plan : afin de dessiner le plan, elle nous a également permis de nettoyer ou optimiser les pages du sites. Enfin, elle nous a aidé à partiellement trouver une partie des données précédent 2026. 
+Elle nous a principalement servi sur la rédaction de certaines fonctions concernant la carte, sur la page plan : afin de dessiner le plan et de l'animer, elle nous a également permis de nettoyer ou optimiser les pages du sites. Enfin, elle nous a aidé à partiellement trouver une partie des données précédent 2026. 
 
 ## Stack technique
 
