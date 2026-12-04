@@ -16,6 +16,7 @@ const lienClasses = ({ isActive }) =>
 
 export default function Footer() {
   if (useLocation().pathname === '/plan' ) return null
+  if (useLocation().pathname === '/carte' ) return null
 
   return (
     <footer className="border-t border-[#e8ddcc] bg-[#faf7f2]">
