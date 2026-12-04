@@ -5,7 +5,7 @@ import 'd3-transition'
 import { zoom as d3Zoom, zoomIdentity, zoomTransform } from 'd3-zoom'
 import { feature } from 'topojson-client'
 import { Link } from 'react-router-dom'
-import { FaMinus, FaPlus } from 'react-icons/fa'
+import { FaMinus, FaPlus, FaTimes } from 'react-icons/fa'
 import { FaArrowRightLong } from 'react-icons/fa6'
 import monde from 'world-atlas/countries-110m.json'
 import OptionWheel from '../composants/OptionWheel.jsx'
@@ -109,7 +109,7 @@ const paysAvecInventions = pays
   .map((p) => ({ ...p, nombre: inventionsParPays[p.id].length }))
 
 const classesBouton =
-  'flex h-10 w-10 items-center justify-center rounded bg-white/90 text-[#2b2520] shadow transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#2b2520]'
+  'flex h-10 w-10 cursor-pointer items-center justify-center rounded bg-white/90 text-[#2b2520] shadow transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-[#2b2520]'
 
 export default function Carte() {
   const svgRef = useRef(null)
@@ -298,6 +298,14 @@ export default function Carte() {
                   : `${inventionsDuPays.length} invention${inventionsDuPays.length > 1 ? 's' : ''}`}
               </p>
             </div>
+            <button
+              type="button"
+              aria-label="Fermer la liste"
+              onClick={() => setSelection(null)}
+              className="mt-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <FaTimes aria-hidden="true" />
+            </button>
           </div>
 
           {inventionsDuPays.length > 0 && (

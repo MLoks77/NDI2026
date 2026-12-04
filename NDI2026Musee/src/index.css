@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Tailwind 4 ne met plus de curseur « main » sur les boutons : on le rétablit partout */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
 .plan-feuille {
   background-color: #fbf9f4;
   box-shadow: inset 0 0 0 1px rgba(43, 37, 32, 0.08);
