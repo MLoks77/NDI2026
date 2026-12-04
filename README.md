@@ -8,6 +8,11 @@ En tapant n'importe quoi dans le prompt d'une obscure IA, nous avons été proje
 
 Notre mission : créer **un musée des réussites de l'Humanité entre 2006 et 2046**, avec des visites guidées, des salles thématiques, des collections insolites et des expositions permanentes ou éphémères. Ce musée est ouvert à toutes et tous et accessible au plus grand nombre, pour transmettre, inspirer et donner envie de construire l'avenir.
 
+## Utilisation de l'IA au sein du projet
+
+Au sein du projet nous avons utilisé et mis en place l'utilisation de l'IA Claude code.
+Elle nous a principalement servi sur la page plan : afin de dessiner le plan, elle nous a également permis de nettoyer ou optimiser les pages du sites. Enfin, elle nous a aidé à partiellement trouver une partie des données précédent 2026. 
+
 ## Stack technique
 
 | Technologie | Rôle |
