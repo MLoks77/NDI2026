@@ -1,1 +1,84 @@
 @import "tailwindcss";
+
+/* ---------- Plan du musée ---------- */
+
+/* Feuille d'architecte : papier clair et trame très discrète */
+.plan-feuille {
+  background-color: #fbf9f4;
+  background-image:
+    linear-gradient(rgba(43, 37, 32, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 37, 32, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: inset 0 0 0 1px rgba(43, 37, 32, 0.08);
+}
+
+/* Sol des salles : légère teinte quand la salle est ciblée */
+.plan-salle-sol {
+  fill: #d9622b;
+  fill-opacity: 0;
+  cursor: pointer;
+  transition: fill-opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.plan-salle-sol[data-actif='true'] {
+  fill-opacity: 0.06;
+}
+
+/* Œuvres */
+.plan-oeuvre {
+  cursor: pointer;
+  outline: none;
+}
+.plan-oeuvre-image {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.plan-oeuvre-image.est-chargee {
+  opacity: 1;
+}
+.plan-oeuvre[data-actif='true'] .plan-oeuvre-image {
+  transform: scale(1.04);
+  filter: brightness(1.06) saturate(1.06);
+}
+.plan-transition-couleur {
+  transition: fill 0.4s ease;
+}
+
+/* Vous êtes ici : halo qui respire lentement */
+.plan-pin-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plan-respiration 2.8s ease-in-out infinite alternate;
+}
+@keyframes plan-respiration {
+  from { transform: scale(0.75); opacity: 0.28; }
+  to { transform: scale(1.15); opacity: 0.08; }
+}
+
+/* Apparition douce (légende, parcours) */
+.plan-apparition {
+  animation: plan-fondu 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes plan-fondu {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-salle-sol,
+  .plan-oeuvre-image,
+  .plan-transition-couleur {
+    transition: none;
+  }
+  .plan-oeuvre[data-actif='true'] .plan-oeuvre-image {
+    transform: none;
+  }
+  .plan-pin-halo,
+  .plan-apparition {
+    animation: none;
+  }
+}
