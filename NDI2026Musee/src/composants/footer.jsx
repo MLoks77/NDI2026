@@ -16,7 +16,6 @@ const lienClasses = ({ isActive }) =>
 
 export default function Footer() {
   const { pathname } = useLocation()
-  // Pas de footer sur les pages plein écran
   if (pathname === '/plan' || pathname === '/carte') return null
 
   return (
