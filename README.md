@@ -13,6 +13,11 @@ Notre mission : créer **un musée des réussites de l'Humanité entre 2006 et 2
 Au sein du projet nous avons utilisé et mis en place l'utilisation de l'IA Claude code.
 Elle nous a principalement servi sur la rédaction de certaines fonctions concernant la carte, sur la page plan : afin de dessiner le plan et de l'animer, elle nous a également permis de nettoyer ou optimiser les pages du sites. Enfin, elle nous a aidé à partiellement trouver une partie des données précédent 2026. 
 
+## Images et videos
+
+Les images et vidéos utilisées sur le site sont libres de droits et trouvables sur https://commons.wikimedia.org/wiki/Accueil et https://pixabay.com/fr/videos/search/drône/
+Les vidéos ont été monté en une seule, via premiere pro. De simples cuts et de simples effets.
+
 ## Stack technique
 
 | Technologie | Rôle |
