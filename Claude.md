@@ -1,4 +1,4 @@
-# NDI2026 — Musée des réussites de l'Humanité
+# NDI2026 Musée des réussites de l'Humanité
 
 Projet de la **Nuit de l'Info 2026** (20ème édition), du **jeudi 3 décembre 16h39 au vendredi 4 décembre 8h01**.
 Le temps est la contrainte principale : privilégier ce qui marche et se voit, livrer par petites étapes fonctionnelles, ne pas sur-architecturer.
@@ -34,7 +34,7 @@ Le sujet insiste : un musée **« ouvert à toutes et tous, accessible au plus g
 
 Le PDF annonce « pas un seul sujet, mais 3 : deux anciens et un nouveau ». Seul le sujet du musée est détaillé dans le PDF. Les deux autres et les **défis partenaires** choisis par l'équipe sont à ajouter ici quand ils seront connus.
 
-- Défis choisis : _à compléter_
+- Défis choisis : musée
 
 ## Stack
 

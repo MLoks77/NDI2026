@@ -1,3 +1,5 @@
+// Page 404 : « souvenir effacé »
+
 import { Link } from 'react-router-dom'
 
 export default function NotFound() {

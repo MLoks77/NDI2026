@@ -1,3 +1,5 @@
+// Barre de navigation fixe, avec menu déroulant sur mobile
+
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { MdContactSupport } from 'react-icons/md'
@@ -20,7 +22,6 @@ export default function Navbar() {
   const [menuOuvert, setMenuOuvert] = useState(false)
   const fermerMenu = () => setMenuOuvert(false)
 
-  // Échap ferme le menu mobile
   useEffect(() => {
     if (!menuOuvert) return
     const auClavier = (e) => {

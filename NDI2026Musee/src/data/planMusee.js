@@ -1,3 +1,5 @@
+// Géométrie du plan du musée : salles, murs et cadrages paysage / portrait
+
 export const LARGEUR_GEO = 1000
 
 export const VIEWBOX = {

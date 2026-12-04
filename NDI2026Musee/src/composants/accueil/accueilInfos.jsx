@@ -1,3 +1,5 @@
+// Accueil : présentation du musée et de son voyage depuis 2046
+
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -7,8 +9,6 @@ gsap.registerPlugin(ScrollTrigger)
 export default function AccueilInfos() {
     const racineRef = useRef(null)
 
-    // Apparition au défilement : « 2046 » sort du flou (un souvenir qui revient),
-    // puis le titre et les paragraphes montent l'un après l'autre
     useLayoutEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
         const ctx = gsap.context(() => {
@@ -75,7 +75,7 @@ export default function AccueilInfos() {
 
                 <p
                     aria-hidden="true"
-                    className="infos-annee order-first text-center font-serif text-7xl leading-none sm:text-8xl md:order-0 lg:text-9xl"
+                    className="infos-annee order-first text-center text-7xl leading-none sm:text-8xl md:order-0 lg:text-9xl"
                 >
                     2046
                 </p>

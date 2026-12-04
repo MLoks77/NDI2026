@@ -1,3 +1,5 @@
+// Image encadrée façon tableau de musée, avec sa légende et son crédit
+
 export default function Cadre({ image, alt = '', credit, className = '', children }) {
   return (
     <figure className={className}>

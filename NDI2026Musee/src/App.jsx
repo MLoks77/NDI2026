@@ -1,3 +1,5 @@
+// Racine de l'application : navbar, routes des pages et footer
+
 import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 

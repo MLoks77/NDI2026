@@ -1,6 +1,7 @@
+/* Styles globaux : Tailwind, curseur des boutons et décor du plan du musée */
+
 @import "tailwindcss";
 
-/* Tailwind 4 ne met plus de curseur « main » sur les boutons : on le rétablit partout */
 @layer base {
   button:not(:disabled),
   [role='button']:not([aria-disabled='true']) {
@@ -35,15 +36,6 @@
   opacity: 1;
 }
 
-.plan-aller {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.plan-oeuvre[data-actif='true'] .plan-aller {
-  opacity: 1;
-}
-
 .plan-apparition {
   animation: plan-fondu 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
@@ -54,8 +46,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .plan-salle-sol,
-  .plan-oeuvre-image,
-  .plan-aller {
+  .plan-oeuvre-image {
     transition: none;
   }
   .plan-apparition {

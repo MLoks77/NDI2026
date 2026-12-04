@@ -1,3 +1,5 @@
+// Images et crédits de chaque invention
+
 import { categorie } from './categorie.js'
 import pattern from '../images/pattern.svg'
 

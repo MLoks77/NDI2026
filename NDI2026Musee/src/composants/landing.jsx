@@ -1,10 +1,11 @@
+// Écran d'accueil : vidéo de fond, titre et accès au musée
+
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaPause, FaPlay } from 'react-icons/fa'
 import { FaArrowRightLong } from 'react-icons/fa6'
 import LandingVideo from '../videos/Landing.mp4'
 
-// Pas de lecture automatique si l'utilisateur a demandé moins d'animations
 const mouvementReduit =
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -13,7 +14,6 @@ export default function Landing() {
   const videoRef = useRef(null)
   const [enLecture, setEnLecture] = useState(!mouvementReduit)
 
-  // Bouton pause / lecture : obligatoire pour une vidéo qui démarre seule (WCAG 2.2.2)
   const basculerLecture = () => {
     const video = videoRef.current
     if (video.paused) {
@@ -42,11 +42,11 @@ export default function Landing() {
       <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
 
       <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-        <h1 className="font-serif mt-4 max-w-3xl text-4xl leading-tight sm:text-6xl">
+        <h1 className="font-serif uppercase mt-4 max-w-3xl text-4xl leading-tight sm:text-6xl">
           Les réussites de l'Humanité
         </h1>
         <p className="mt-6 max-w-xl text-base text-white/90 sm:text-lg">
-          Un aperçu sur votre futur. Découvrez les avancées des 20 prochaines années dont nous avons fait la découverte.
+          Un aperçu sur votre futur. Découvrez les avancées jusqu'en 2046 dont nous avons fait la découverte.
         </p>
         <Link
           to="/plan"

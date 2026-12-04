@@ -1,3 +1,5 @@
+// Fil d'Ariane des pages de salle et d'œuvre
+
 import { Link } from 'react-router-dom'
 
 export default function FilArial({ etapes = [] }) {

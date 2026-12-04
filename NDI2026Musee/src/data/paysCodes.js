@@ -1,7 +1,5 @@
-// Correspondance entre le nom français d'un pays (champ « provenance » des
-// inventions) et son code ISO 3166-1 numérique, utilisé comme identifiant
-// des pays dans world-atlas (node_modules/world-atlas/countries-110m.json).
-// Pour une nouvelle provenance : ajouter une ligne ici, avec le code à 3 chiffres.
+// Noms français des pays et leurs codes ISO numériques (identifiants de world-atlas)
+
 export const codesPays = {
   'Afrique du Sud': '710',
   Algérie: '012',
@@ -52,7 +50,6 @@ export const codesPays = {
   Vietnam: '704',
 }
 
-// Sens inverse : code ISO -> nom français (pour afficher le nom du pays cliqué)
 export const nomsPays = Object.fromEntries(
   Object.entries(codesPays).map(([nom, code]) => [code, nom]),
 )

@@ -1,98 +1,20 @@
+// Page plan : plan interactif du musée, le visiteur marche jusqu'à la salle choisie
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+
 import gsap from 'gsap'
-import { categorie } from '../../data/categorie.js'
-import { invention } from '../../data/invention.js'
+
+import { VIEWBOX, placerSalle } from '../../data/planMusee.js'
+
 import {
-  HALL, LARGEUR_GEO, MURS_INTERIEURS, MUR_EXTERIEUR, SALLES_PLAN, SOL_BATIMENT, SOL_GALERIE,
-  SOL_HALL, TABLEAU, VIEWBOX, orienter, placerSalle,
-} from '../../data/planMusee.js'
+  SALLES, animationsReduites, lireLieu, memoriserLieu, pointA, pointsDuLieu, trajet,
+} from '../../composants/PlanComps/planOutils.js'
 
-const ENCRE = '#2b2520'
-const ACCENT = '#d9622b'
-
-const SALLES = categorie.map((c) => ({
-  ...c,
-  numero: String(c.id).padStart(2, '0'),
-  nb: invention.filter((i) => i.idCategorie === c.id).length,
-}))
-
-const CLE_LIEU = 'musee-lieu'
-const lireLieu = () => {
-  try {
-    const v = sessionStorage.getItem(CLE_LIEU)
-    return v && SALLES_PLAN[v] ? Number(v) : 'hall'
-  } catch {
-    return 'hall'
-  }
-}
-const memoriserLieu = (lieu) => {
-  try {
-    sessionStorage.setItem(CLE_LIEU, String(lieu))
-  } catch {
-    return
-  }
-}
-
-const animationsReduites = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-const pointsDuLieu = (lieu, portrait) =>
-  lieu === 'hall'
-    ? { arret: orienter(HALL.arret, portrait), galerie: orienter(HALL.galerie, portrait) }
-    : placerSalle(lieu, portrait)
-
-const cheminArrondi = (points, rayon) => {
-  const pts = points.filter(
-    (p, i) => i === 0 || Math.hypot(p.x - points[i - 1].x, p.y - points[i - 1].y) > 1,
-  )
-  const ech = [pts[0]]
-  for (let i = 1; i < pts.length - 1; i++) {
-    const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]]
-    const lab = Math.hypot(b.x - a.x, b.y - a.y)
-    const lbc = Math.hypot(c.x - b.x, c.y - b.y)
-    const r = Math.min(rayon, lab / 2, lbc / 2)
-    const p1 = { x: b.x - ((b.x - a.x) / lab) * r, y: b.y - ((b.y - a.y) / lab) * r }
-    const p2 = { x: b.x + ((c.x - b.x) / lbc) * r, y: b.y + ((c.y - b.y) / lbc) * r }
-    ech.push(p1)
-    for (let k = 1; k <= 14; k++) {
-      const t = k / 14
-      const u = 1 - t
-      ech.push({
-        x: u * u * p1.x + 2 * u * t * b.x + t * t * p2.x,
-        y: u * u * p1.y + 2 * u * t * b.y + t * t * p2.y,
-      })
-    }
-  }
-  if (pts.length > 1) ech.push(pts[pts.length - 1])
-  const longueurs = [0]
-  for (let i = 1; i < ech.length; i++) {
-    longueurs.push(longueurs[i - 1] + Math.hypot(ech[i].x - ech[i - 1].x, ech[i].y - ech[i - 1].y))
-  }
-  return {
-    ech,
-    longueurs,
-    total: longueurs[longueurs.length - 1],
-    d: 'M' + ech.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L'),
-  }
-}
-
-const trajet = (de, vers, portrait) => {
-  const a = pointsDuLieu(de, portrait)
-  const b = pointsDuLieu(vers, portrait)
-  return cheminArrondi([a.arret, a.galerie, b.galerie, b.arret], 46)
-}
-
-const pointA = ({ ech, longueurs }, d) => {
-  let i = 1
-  while (i < longueurs.length - 1 && longueurs[i] < d) i++
-  const seg = longueurs[i] - longueurs[i - 1] || 1
-  const t = Math.min(1, Math.max(0, (d - longueurs[i - 1]) / seg))
-  return {
-    x: ech[i - 1].x + (ech[i].x - ech[i - 1].x) * t,
-    y: ech[i - 1].y + (ech[i].y - ech[i - 1].y) * t,
-  }
-}
+import FondPlan from '../../composants/PlanComps/FondPlan.jsx'
+import Itineraire from '../../composants/PlanComps/Itineraire.jsx'
+import OeuvreSalle from '../../composants/PlanComps/OeuvreSalle.jsx'
+import Bonhomme from '../../composants/PlanComps/Bonhomme.jsx'
 
 export default function Plan() {
   const navigate = useNavigate()
@@ -127,7 +49,6 @@ export default function Plan() {
   const fs = Math.max(17, 12.5 / echelle)
   const fsPetit = Math.max(11, 9.5 / echelle)
   const tailleBonhomme = Math.min(2, Math.max(1.3, 0.75 / echelle))
-  const tailleBouton = Math.min(2, Math.max(1, 0.7 / echelle))
 
   const placements = useMemo(
     () => Object.fromEntries(SALLES.map((s) => [s.id, placerSalle(s.id, portrait)])),
@@ -195,14 +116,11 @@ export default function Plan() {
   }
 
   return (
-    <section className="flex h-[100dvh] flex-col overflow-hidden bg-[#f6f2ea] pt-24 md:pt-20">
+    <section className="flex h-dvh flex-col overflow-hidden bg-[#f6f2ea] pt-24 md:pt-20">
       <div ref={pageRef} className="flex min-h-0 flex-1 flex-col">
         <div className="flex h-14 shrink-0 items-center justify-between gap-6 px-4 md:h-16 md:px-8">
           <div className="min-w-0">
             <h1 className="font-mono text-xl leading-tight text-black font-semibold md:text-2xl uppercase">Plan du musée</h1>
-            <p className="text-sm uppercase text-black">
-              Niveau 0 · {SALLES.length} salles · choisissez une œuvre
-            </p>
           </div>
         </div>
 
@@ -221,175 +139,32 @@ export default function Plan() {
                 </filter>
               </defs>
 
-              <g
-                aria-hidden="true"
-                transform={portrait ? `matrix(0 1 -1 0 ${LARGEUR_GEO} 0)` : undefined}
-              >
-                <path d={SOL_BATIMENT} fill="#fffdf9" />
-                <path d={SOL_GALERIE} fill="#f2ece2" />
-                <path d={SOL_HALL} fill="#f5efe6" />
+              <FondPlan portrait={portrait} cible={cible} onSurvol={setSurvol} onVisiter={visiter} />
 
-                {SALLES.map((s) => (
-                  <path
-                    key={s.id}
-                    d={SALLES_PLAN[s.id].sol}
-                    className="plan-salle-sol"
-                    data-actif={cible === s.id}
-                    onMouseEnter={() => setSurvol(s.id)}
-                    onMouseLeave={() => setSurvol(null)}
-                    onClick={() => visiter(s)}
-                  />
-                ))}
+              {route && <Itineraire key={`${cible}-${portrait}`} route={route} />}
 
-                <g stroke={ENCRE} strokeWidth="7" strokeLinecap="square" fill="none">
-                  {MURS_INTERIEURS.map((d) => (
-                    <path key={d} d={d} />
-                  ))}
-                </g>
-                <path d={MUR_EXTERIEUR} fill="none" stroke={ENCRE} strokeWidth="16" strokeLinejoin="miter" />
-              </g>
-
-              {route && (
-                <path
-                  key={`${cible}-${portrait}`}
-                  d={route.d}
-                  className="plan-apparition"
-                  fill="none"
-                  stroke={ACCENT}
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeDasharray="0.1 10"
-                  vectorEffect="non-scaling-stroke"
-                  aria-hidden="true"
+              {SALLES.map((s) => (
+                <OeuvreSalle
+                  key={s.id}
+                  salle={s}
+                  placement={placements[s.id]}
+                  focusClavier={focusClavier === s.id}
+                  fs={fs}
+                  fsPetit={fsPetit}
+                  onVisiter={visiter}
+                  onSurvol={setSurvol}
+                  onFocus={surFocus}
+                  onBlur={surBlur}
+                  refCadre={(el) => (cadresRef.current[s.id] = el)}
+                  refImage={(el) => (imagesRef.current[s.id] = el)}
                 />
-              )}
+              ))}
 
-              {SALLES.map((s) => {
-                const { centre, cartelAuDessus } = placements[s.id]
-                const x = centre.x - TABLEAU.w / 2
-                const y = centre.y - TABLEAU.h / 2
-                const actif = cible === s.id
-                const yCartel = cartelAuDessus
-                  ? [y - 14 - fs - 6, y - 14]
-                  : [y + TABLEAU.h + 14 + fsPetit, y + TABLEAU.h + 14 + fsPetit + 6 + fs]
-                return (
-                  <g
-                    key={s.id}
-                    role="link"
-                    tabIndex={0}
-                    aria-label={`Salle ${s.numero}, ${s.nom} : ${s.nb} inventions. Entrer dans la salle.`}
-                    className="plan-oeuvre"
-                    data-actif={actif}
-                    onClick={() => visiter(s)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        visiter(s)
-                      }
-                    }}
-                    onMouseEnter={() => setSurvol(s.id)}
-                    onMouseLeave={() => setSurvol(null)}
-                    onFocus={(e) => surFocus(s.id, e)}
-                    onBlur={surBlur}
-                  >
-                    <g ref={(el) => (cadresRef.current[s.id] = el)}>
-                      <rect
-                        x={x + 4}
-                        y={y + 10}
-                        width={TABLEAU.w}
-                        height={TABLEAU.h}
-                        fill={ENCRE}
-                        opacity="0.22"
-                        filter="url(#plan-ombre)"
-                      />
-                      <rect x={x} y={y} width={TABLEAU.w} height={TABLEAU.h} rx="2" fill="#26211d" />
-                      <rect x={x + 6} y={y + 6} width={TABLEAU.w - 12} height={TABLEAU.h - 12} fill="#faf7f1" />
-                      <svg
-                        ref={(el) => (imagesRef.current[s.id] = el)}
-                        x={x + 15}
-                        y={y + 15}
-                        width={TABLEAU.w - 30}
-                        height={TABLEAU.h - 30}
-                        overflow="hidden"
-                      >
-                        <image
-                          href={s.image}
-                          width="100%"
-                          height="100%"
-                          preserveAspectRatio="xMidYMid slice"
-                          className="plan-oeuvre-image"
-                          onLoad={(e) => e.currentTarget.classList.add('est-chargee')}
-                        />
-                      </svg>
-                      {focusClavier === s.id && (
-                        <rect
-                          x={x - 10}
-                          y={y - 10}
-                          width={TABLEAU.w + 20}
-                          height={TABLEAU.h + 20}
-                          rx="6"
-                          fill="none"
-                          stroke="#b45309"
-                          strokeWidth="3"
-                          vectorEffect="non-scaling-stroke"
-                        />
-                      )}
-                      <g
-                        className="plan-aller"
-                        transform={`translate(${centre.x} ${centre.y}) scale(${tailleBouton})`}
-                        aria-hidden="true"
-                      >
-                        <rect x="-46" y="-17" width="92" height="34" fill={ENCRE} />
-                        <text
-                          y="1"
-                          textAnchor="middle"
-                          dominantBaseline="middle"
-                          fontSize="15"
-                          fill="#f6f2ea"
-                        >
-                          Aller
-                        </text>
-                      </g>
-                      <text textAnchor="middle" aria-hidden="true">
-                        <tspan
-                          x={centre.x}
-                          y={yCartel[0]}
-                          fontSize={fsPetit}
-                          fill="#7a6f63"
-                        >
-                          SALLE {s.numero}
-                        </tspan>
-                        <tspan x={centre.x} y={yCartel[1]} fontSize={fs} fontWeight="normal" fill={ENCRE}>
-                          {s.nom}
-                        </tspan>
-                      </text>
-                    </g>
-                  </g>
-                )
-              })}
-
-              <g ref={pinRef} aria-hidden="true" className="pointer-events-none">
-                <g transform={`scale(${tailleBonhomme})`}>
-                  <ellipse cx="0" cy="1" rx="11" ry="3" fill={ENCRE} opacity="0.15" />
-                  <g
-                    fill="none"
-                    stroke={ENCRE}
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path ref={(el) => (membresRef.current.jambeG = el)} d="M0 -14 L-6 0" />
-                    <path ref={(el) => (membresRef.current.jambeD = el)} d="M0 -14 L6 0" />
-                    <g ref={(el) => (membresRef.current.corps = el)}>
-                      <path d="M0 -14 V-28" />
-                      <path ref={(el) => (membresRef.current.brasG = el)} d="M0 -24 L-8 -16" />
-                      <path ref={(el) => (membresRef.current.brasD = el)} d="M0 -24 L8 -16" />
-                      <circle cx="0" cy="-34" r="5.5" fill={ACCENT} stroke={ENCRE} strokeWidth="2.5" />
-                    </g>
-                  </g>
-                </g>
-              </g>
+              <Bonhomme
+                refPin={pinRef}
+                enregistrerMembre={(nom, el) => (membresRef.current[nom] = el)}
+                taille={tailleBonhomme}
+              />
             </svg>
           </div>
         </div>
