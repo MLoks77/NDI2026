@@ -41,7 +41,7 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <Link to="/contact" className="ml-4">
+        <Link to="/contact" className="ml-4 text-3xl bg-amber-50 p-2 rounded-full border-[#ffa041d3] border-3">
           <MdContactSupport/>
         </Link>
       </nav>

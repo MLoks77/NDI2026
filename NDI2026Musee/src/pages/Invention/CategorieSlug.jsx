@@ -67,7 +67,7 @@ export default function CategorieSlug() {
   const annees = items.map((i) => i.annee)
 
   return (
-    <div className="min-h-[100dvh] bg-[#f6f2ea]">
+    <div className="min-h-dvh bg-[#f6f2ea]">
     <section ref={racineRef} className="mx-auto max-w-5xl px-4 pb-16 pt-24 sm:px-6 md:pt-28">
       <Link
         to="/plan"
