@@ -100,7 +100,7 @@ function Etape({ categorieId, item, enHaut }) {
 
 function Present() {
   return (
-    <li aria-hidden="true" className="grid w-28 shrink-0 grid-rows-[1fr_auto_1fr]">
+    <li aria-hidden="true" className="frise-item grid w-28 shrink-0 grid-rows-[1fr_auto_1fr]">
       <div className="flex items-end justify-center pb-2">
         <span className="text-[11px] uppercase text-[#6e5b45]">Aujourd'hui</span>
       </div>
