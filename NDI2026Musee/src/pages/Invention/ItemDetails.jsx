@@ -64,7 +64,7 @@ export default function ItemDetails() {
   const urlSalle = `/plan/${salle.id}`
 
   return (
-    <div ref={racineRef} className="min-h-[100dvh] bg-[#f6f2ea] pt-24 md:pt-20">
+    <div ref={racineRef} className="min-h-[100dvh] bg-[#f6f2ea]">
       <Header
         className="fiche-banniere"
         surtitre={`Salle ${numero(salle.id)} · ${salle.nom}`}
