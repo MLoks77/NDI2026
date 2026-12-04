@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom'
 import { FaArrowLeftLong } from 'react-icons/fa6'
 import ItemsMap from '../../composants/ItemsMap.jsx'
 
-// Objets provisoires, en attendant les vraies données
 const itemsPlaceholder = [
   {
     id: 'objet-1',
@@ -21,7 +20,6 @@ const itemsPlaceholder = [
 ]
 
 export default function CategorieSlug() {
-  // Identifiant pris dans l'URL, pour que les liens vers les objets fonctionnent
   const { categorieId } = useParams()
 
   return (
