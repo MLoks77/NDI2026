@@ -12,7 +12,7 @@ export const invention = [
     },
     {
         id: 2,
-        nom: "Chat GPT",
+        nom: "ChatGPT",
         date: "2022",
         provenance: "États-Unis",
         idInventeur: 2,
@@ -40,7 +40,7 @@ export const invention = [
         idInventeur: 4,
         idCategorie: 2,
         motClé: "Drones",
-        description: "Premier drone grand public , acessible à beaucoup de monde , et facile à piloter. Il a lancé le marché des drones dans le monde entier.",
+        description: "Premier drone grand public, accessible à beaucoup de monde, et facile à piloter. Il a lancé le marché des drones dans le monde entier.",
         image: "img/inventions/drone",
     },
     {
@@ -62,7 +62,7 @@ export const invention = [
         idInventeur: 6,
         idCategorie: 2,
         motClé: "Voitures Volantes",
-        description: "[fictif] Voiture électrique à décollage verical qui roule et peut voler à une vitesse maximale de 100km/h avec un Pilotage automatique intégré.",
+        description: "[fictif] Voiture électrique à décollage vertical qui roule et peut voler à une vitesse maximale de 100km/h avec un Pilotage automatique intégré.",
         image: "img/invention/aerocar",
     },
     {
@@ -73,7 +73,7 @@ export const invention = [
         idInventeur: 7,
         idCategorie: 3,
         motClé: "Traitements",
-        description: "Outil qui permet de 'couper' l'ADN avec précision , ayant obtenu le prix nobel en 2020 , est devenu la base des premiers traitements de maladies génétiques.",
+        description: "Outil qui permet de 'couper' l'ADN avec précision, ayant obtenu le prix nobel en 2020, est devenu la base des premiers traitements de maladies génétiques.",
         image: "img/invention/crispr",
     },
     {
@@ -128,7 +128,7 @@ export const invention = [
         idInventeur: 11,
         idCategorie: 4,
         motClé: "Mathématiques",
-        description: "Démonstration de la célèbre conjecture de Riemann sur la répartition des nombres pairs , résolue grâce à l'Intelligence Articielle.",
+        description: "Démonstration de la célèbre conjecture de Riemann sur la répartition des nombres pairs, résolue grâce à l'Intelligence Articielle.",
         image: "img/invention/riemann",
     },
     {
