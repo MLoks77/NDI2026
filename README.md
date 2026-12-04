@@ -1,4 +1,4 @@
-# NDI2026 — Le Musée des réussites de l'Humanité
+# NDI2026, Le Musée des réussites de l'Humanité
 
 Projet réalisé pour la **Nuit de l'Info 2026**
 
@@ -18,3 +18,6 @@ Notre mission : créer **un musée des réussites de l'Humanité entre 2006 et 2
 | [GSAP](https://gsap.com/) | Animations |
 | [react-router-dom](https://reactrouter.com/) | Navigation entre les pages |
 | [react-icons](https://react-icons.github.io/react-icons/) | Bibliothèque d'icônes |
+| [d3-geo](https://d3js.org/d3-geo) + [topojson-client](https://github.com/topojson/topojson-client) | Dessin de la carte du monde en SVG (sans clé API) |
+| [d3-zoom](https://d3js.org/d3-zoom) + [d3-selection](https://d3js.org/d3-selection) + [d3-transition](https://d3js.org/d3-transition) | Zoom (animé) et déplacement sur la carte |
+| [world-atlas](https://github.com/topojson/world-atlas) | Contours des pays (Natural Earth, domaine public) |

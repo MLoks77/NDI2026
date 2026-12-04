@@ -1,28 +1,37 @@
 import './App.css'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-
-function Home() {
-  return <h1>Accueil</h1>
-}
-
-function NotFound() {
-  return <h1>Page introuvable</h1>
-}
+// les routes
+import Navbar from './composants/navbar.jsx'
+import Footer from './composants/footer.jsx'
+import Accueil from './pages/Accueil.jsx'
+import Plan from './pages/Invention/Plan.jsx'
+import CategorieListe from './pages/CategorieListe.jsx'
+import CategorieSlug from './pages/Invention/CategorieSlug.jsx'
+import ItemDetails from './pages/Invention/ItemDetails.jsx'
+import NotFound from './pages/NotFound.jsx'
+import Carte from './pages/Carte.jsx'
+import Contact from './pages/Contact.jsx'
 
 function App() {
-
   return (
     <BrowserRouter>
-      <nav>
-        <Link to="/">Accueil</Link>
-      </nav>
-      <section>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </section>
+      <div className="flex min-h-screen flex-col bg-white text-[#2b2520]">
+        <Navbar />
+        <main id="contenu" className="flex-1">
+          <Routes>
+            <Route path="/" element={<Accueil />} />
+            <Route path="/categories" element={<CategorieListe />} />
+            <Route path="/plan" element={<Plan />} />
+            <Route path="/plan/:categorieId" element={<CategorieSlug />} />
+            <Route path="/plan/:categorieId/:itemId" element={<ItemDetails />} />
+            <Route path="/carte" element={<Carte />} />
+            <Route path="*" element={<NotFound />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
     </BrowserRouter>
   )
 }
